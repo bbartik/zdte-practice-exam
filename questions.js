@@ -1456,5 +1456,488 @@ window.QUESTION_BANK = [
       0
     ],
     "why": "Guardrails should prevent unreviewed high-impact changes."
+  },
+  {
+    "id": "1-21",
+    "domain": 0,
+    "page": 12,
+    "stem": "A branch tunnels all traffic through ZIA, but ZCC-enabled laptops must retain user-aware policy when roaming. What is the key design requirement?",
+    "options": [
+      "Coordinate ZCC forwarding profiles, trusted networks and site forwarding so traffic follows the intended path without duplicate steering",
+      "Disable all authentication on the site tunnel",
+      "Force an explicit PAC proxy on every application even when ZCC is active",
+      "Use only the ZPA access policy for both populations"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "A hybrid architecture requires an explicit path and identity strategy for each network state."
+  },
+  {
+    "id": "1-22",
+    "domain": 0,
+    "page": 17,
+    "stem": "Two PAC gateway entries are returned, then DIRECT. What security outcome must be explicitly approved?",
+    "options": [
+      "If neither proxy can be used, proxy-aware traffic may attempt direct access",
+      "All connections necessarily fail closed",
+      "DIRECT sends traffic to the secondary Zscaler edge",
+      "DNS Control is guaranteed to block all direct traffic"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "DIRECT is an explicit non-proxy fallback; other endpoint controls may independently restrict it."
+  },
+  {
+    "id": "1-23",
+    "domain": 0,
+    "page": 26,
+    "stem": "A cloud workload can use an HTTP proxy and only requires web traffic inspection. The network team cannot establish a site tunnel. Which alternative is most appropriate?",
+    "options": [
+      "Configure the workload's supported explicit web proxy and appropriate ZIA authentication/location context",
+      "Use a ZPA App Connector as the proxy",
+      "Install a browser PAC on an unrelated desktop",
+      "Use ZDX as a traffic forwarder"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Explicit proxying can be suitable for proxy-aware HTTP workloads; it is not a universal IP forwarding mechanism."
+  },
+  {
+    "id": "1-24",
+    "domain": 0,
+    "page": 46,
+    "stem": "Discovery should identify previously unknown private applications for a pilot group. Which two safeguards are most important?",
+    "options": [
+      "Limit discovery access to the intended users and application scope",
+      "Review discovered services and convert them to explicit authorized segments",
+      "Allow all private IP ranges permanently for every user",
+      "Disable audit and activity logging"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "why": "Constrained discovery and a retirement plan prevent the discovery phase from becoming broad production access."
+  },
+  {
+    "id": "1-25",
+    "domain": 0,
+    "page": 52,
+    "stem": "A connector group has three 1 Gbps usable connectors. A site needs 2.1 Gbps even during maintenance of one connector. What change is necessary?",
+    "options": [
+      "Add at least one connector of the stated capacity and validate load distribution",
+      "Increase the number of Segment Groups",
+      "Keep three because their normal capacity is 3 Gbps",
+      "Deploy a ZIA NSS VM"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Two surviving connectors provide only 2 Gbps. Four installed meet the assumed N+1 requirement."
+  },
+  {
+    "id": "1-26",
+    "domain": 0,
+    "page": 59,
+    "stem": "A customer wants an app available to a managed laptop but denied to the same user on a noncompliant laptop. What validates enforcement most directly?",
+    "options": [
+      "Test the same user against the same application from both posture states and inspect effective policy verdicts",
+      "Confirm the identity provider lists the user",
+      "Verify the connector CPU is below 50%",
+      "Inspect only the list of configured posture profiles"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Positive and negative tests with one variable changed demonstrate effective posture-based authorization."
+  },
+  {
+    "id": "1-27",
+    "domain": 0,
+    "page": 78,
+    "stem": "A remote office and a headquarters office use the same SaaS service. Only the remote office reports slow performance. How should ZDX monitoring be designed?",
+    "options": [
+      "Collect comparable application and path probes continuously from both populations and correlate device metrics",
+      "Run one probe at headquarters only after each incident",
+      "Use DLP incidents as a measure of latency",
+      "Compare only global application availability"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Continuous measurements from affected and control cohorts help isolate locality and timing."
+  },
+  {
+    "id": "2-21",
+    "domain": 1,
+    "page": 92,
+    "stem": "A parent location has a specific policy for its guest sublocation. After source NAT before tunnel ingress, all guests appear to ZIA under the same source address as staff. What is the key problem?",
+    "options": [
+      "The source-address information required for subnet-based classification is lost",
+      "The location needs a DLP engine",
+      "The guest subnet needs a ZPA Server Group",
+      "The PAC must return DIRECT for all guests"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Sublocation matching requires that the distinguishing source information survive forwarding."
+  },
+  {
+    "id": "2-22",
+    "domain": 1,
+    "page": 106,
+    "stem": "A narrow web exception was created below an earlier matching block. The user still receives the same block verdict. What is the next step?",
+    "options": [
+      "Inspect effective policy ordering and rank constraints, then place the exception in a position that can match",
+      "Add the same exception at the end again",
+      "Disable the user's ZCC service",
+      "Change the ZPA application port"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "An earlier terminal match can prevent the later exception from taking effect."
+  },
+  {
+    "id": "2-23",
+    "domain": 1,
+    "page": 115,
+    "stem": "An SSL inspection exception makes a SaaS application's traffic opaque. Which two desired controls may no longer have sufficient context?",
+    "options": [
+      "Supported application activity restrictions requiring visibility",
+      "Inline DLP inspection of encrypted uploads",
+      "Basic destination IP firewall matching",
+      "Basic site tunnel reachability"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "why": "Content and application-layer controls may need decrypted traffic; network-layer matching can still be possible."
+  },
+  {
+    "id": "2-24",
+    "domain": 1,
+    "page": 139,
+    "stem": "The PAC logic is: if (dnsDomainIs(host, \".corp.example\")) return \"DIRECT\"; return \"PROXY proxy.example:8080\"; What is the result for host corp.example?",
+    "options": [
+      "PROXY, because the dot-prefixed suffix does not match the bare domain",
+      "DIRECT, because it automatically matches the bare domain",
+      "DIRECT, because corp is an internal name",
+      "The function cannot evaluate FQDNs"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Explicitly test the apex hostname in addition to its dot-prefixed suffix."
+  },
+  {
+    "id": "2-25",
+    "domain": 1,
+    "page": 160,
+    "stem": "An application team moves a private service to a new server name and TCP port. What should be updated for ZPA access?",
+    "options": [
+      "The app segment definition and appropriate backend mapping, then verify access policy and connector reachability",
+      "Only the ZCC update schedule",
+      "Only the ZIA DNS Security policy",
+      "Only the connector's provisioning key"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Application definition, backend reachability and effective authorization must agree."
+  },
+  {
+    "id": "2-26",
+    "domain": 1,
+    "page": 172,
+    "stem": "A user is in both a broad allow group and a restricted group. A sensitive app must deny restricted users even if another membership would allow access. What is the implementation priority?",
+    "options": [
+      "Design the effective access rules and ordering to enforce the intended denial; test overlapping group membership",
+      "Rely on the alphabetic order of group names",
+      "Use a larger App Connector",
+      "Assume every allow and deny is automatically combined by the strictest action"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Verify effective policy evaluation for overlapping identities rather than assuming conflict behavior."
+  },
+  {
+    "id": "2-27",
+    "domain": 1,
+    "page": 210,
+    "stem": "A SIEM engineer wants to correlate ZPA access denials with connector failures. What should the log design prioritize?",
+    "options": [
+      "Relevant user activity and connector status events with timestamps, identifiers, application and failure context",
+      "Only aggregate ZDX scores",
+      "Only NSS web logs",
+      "Only the administrator's audit history"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Distinct user and connector telemetry supports authorization-versus-reachability diagnosis."
+  },
+  {
+    "id": "3-15",
+    "domain": 2,
+    "page": 219,
+    "stem": "Threat blocks increase while traffic volume stays constant. Which is the strongest next analytical step?",
+    "options": [
+      "Break down detections by threat, destination, users and time to identify concentration and changes",
+      "Immediately block every user",
+      "Assume the rise is only caused by a new dashboard version",
+      "Compare only total bytes transferred"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Normalized increases deserve investigation into the composition and affected population."
+  },
+  {
+    "id": "3-16",
+    "domain": 2,
+    "page": 225,
+    "stem": "ZPA connector status is healthy, but private app access denials increased after a directory change. Where should triage start?",
+    "options": [
+      "Compare identity attributes and group synchronization with effective access-policy matches",
+      "Replace all connectors",
+      "Disable forwarding at every location",
+      "Tune ZDX score thresholds"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Connector health does not establish identity-policy authorization."
+  },
+  {
+    "id": "3-17",
+    "domain": 2,
+    "page": 232,
+    "stem": "A ZDX score drop corresponds to high packet loss on the first network hop for users on one Wi-Fi network. What is the best initial escalation?",
+    "options": [
+      "Local wireless or access-network support with affected endpoint/path evidence",
+      "Global SaaS application support",
+      "Identity provider support",
+      "DLP operations"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Localized first-hop loss indicates a local path issue rather than a shared remote service."
+  },
+  {
+    "id": "3-18",
+    "domain": 2,
+    "page": 239,
+    "stem": "ZCC devices unexpectedly classify themselves as trusted while connected to home networks. What operational risk should be assessed first?",
+    "options": [
+      "Whether the trust criteria falsely match and cause unintended forwarding or bypass behavior",
+      "Whether all connector provisioning keys expired",
+      "Whether the web dashboard retention changed",
+      "Whether DNS policies are sorted alphabetically"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "False trusted-network classification can change forwarding and enforcement outside intended locations."
+  },
+  {
+    "id": "3-19",
+    "domain": 2,
+    "page": 250,
+    "stem": "An audit record shows a rule edit, but traffic logs prove the edited rule never matched affected users. What conclusion is justified?",
+    "options": [
+      "The timing alone does not establish causation; continue tracing the actual matching policy",
+      "The edited rule is certainly the root cause",
+      "Delete all rules created by that administrator",
+      "The problem is necessarily external to Zscaler"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Correlate audit changes with actual effective decisions before attributing an incident."
+  },
+  {
+    "id": "3-20",
+    "domain": 2,
+    "page": 281,
+    "stem": "A Segment Group contains unrelated apps with distinct business owners and access requirements. Which review finding is most important?",
+    "options": [
+      "Consolidation may have expanded authorization; validate effective group-based access and split where needed",
+      "The group name is too short",
+      "Each segment must be duplicated into every group",
+      "Grouping only affects dashboards and can never affect policy"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Group membership can influence effective access; review by entitlement requirements."
+  },
+  {
+    "id": "4-14",
+    "domain": 3,
+    "page": 302,
+    "stem": "A PAC exception uses shExpMatch(host, \"*partner.example*\"). Which problem does this introduce?",
+    "options": [
+      "Unrelated names containing the substring may bypass the proxy",
+      "Only the exact partner.example hostname can match",
+      "The condition necessarily forces all traffic through ZPA",
+      "The condition disables DNS"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Broad substring matching can catch lookalike domains."
+  },
+  {
+    "id": "4-15",
+    "domain": 3,
+    "page": 309,
+    "stem": "A user receives no block page. Logs show no corresponding ZIA transaction and the browser times out. What is the best first troubleshooting step?",
+    "options": [
+      "Verify actual forwarding, DNS and path reachability before assuming a web policy block",
+      "Change the block-page template",
+      "Add a URL allow for the user without checking logs",
+      "Disable every SSL inspection rule"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "A timeout and absence of logs may indicate traffic never reached the expected enforcement point."
+  },
+  {
+    "id": "4-16",
+    "domain": 3,
+    "page": 316,
+    "stem": "Users can reach one app through a connector group but another app in the same group fails after a server DNS change. What test is most useful?",
+    "options": [
+      "Resolve the failing app from the relevant connector and verify its TCP listener and route",
+      "Disable the global ZPA default deny",
+      "Move every user to a new identity group",
+      "Increase the ZIA proxy timeout globally"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Shared connector health does not prove per-app DNS and backend connectivity."
+  },
+  {
+    "id": "4-17",
+    "domain": 3,
+    "page": 316,
+    "stem": "A ZPA app becomes inaccessible only on campus, while the same user and device work remotely. Which comparison is most useful?",
+    "options": [
+      "Trusted-network classification, forwarding/bypass result and direct versus ZPA path reachability",
+      "All DLP engine settings",
+      "Only the ZIA NSS output format",
+      "The user's password expiration alone"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "The network state changes the access path and may alter which control or route applies."
+  },
+  {
+    "id": "5-13",
+    "domain": 4,
+    "page": 324,
+    "stem": "An incident requires immediate containment of a known malicious public IP used by non-web traffic. What is the most direct ZIA control?",
+    "options": [
+      "Targeted Firewall Filtering block for the destination and relevant traffic",
+      "URL category alone",
+      "Cloud App Control upload action",
+      "ZPA Segment Group membership"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Non-web traffic to an IP requires a network-layer enforcement control."
+  },
+  {
+    "id": "5-14",
+    "domain": 4,
+    "page": 331,
+    "stem": "A policy block is deployed to contain unauthorized uploads. Which two follow-up tests verify precision?",
+    "options": [
+      "The prohibited upload fails for the targeted user or group",
+      "Required permitted downloads and other authorized workflows still work",
+      "All internet connectivity is stopped",
+      "The user cannot authenticate to any private application"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "why": "Verify both the intended security outcome and absence of unintended collateral impact."
+  },
+  {
+    "id": "5-15",
+    "domain": 4,
+    "page": 338,
+    "stem": "A user claims that a DLP block is a false positive, but the incident contains potentially sensitive content. What should the responder do?",
+    "options": [
+      "Review authorized incident evidence and business context before tuning a narrowly scoped exception",
+      "Automatically allow every upload by the user",
+      "Remove the detection engine without investigation",
+      "Send the raw sensitive file to a public ticket system"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Validate the content match and business authorization while protecting incident evidence."
+  },
+  {
+    "id": "5-16",
+    "domain": 4,
+    "page": 344,
+    "stem": "A temporary DNS containment exception is no longer needed. What change process is most appropriate?",
+    "options": [
+      "Remove it through documented change control and validate restored security behavior",
+      "Leave it forever because removal has risk",
+      "Delete unrelated DNS policies simultaneously",
+      "Erase historical event logs"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Time-bounded exceptions need review, removal and post-change validation."
+  },
+  {
+    "id": "6-12",
+    "domain": 5,
+    "page": 350,
+    "stem": "An automation job must read ZIA policy data and update ZPA segments only. How should its API authority be designed?",
+    "options": [
+      "Grant only required ZIA read and ZPA read/write operations, using scoped identities or roles as supported",
+      "Grant ZIA and ZPA full administration by default",
+      "Use a shared human account with all permissions",
+      "Grant ZDX administration to make the APIs interoperable"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Separate required actions by service and minimize permissions; use supported scope controls."
+  },
+  {
+    "id": "6-13",
+    "domain": 5,
+    "page": 355,
+    "stem": "A bulk update job identifies three invalid objects before committing changes. What is the safest efficiency improvement?",
+    "options": [
+      "Validate the complete input set and dependencies before writes, then stage changes and record outcomes",
+      "Skip validation and apply the remaining updates without recording failures",
+      "Disable API rate limits by using shared admin accounts",
+      "Delete all objects and recreate them every run"
+    ],
+    "correct": [
+      0
+    ],
+    "why": "Preflight checks, staged execution and reporting improve reliability and reduce partial-change risk."
   }
 ];
